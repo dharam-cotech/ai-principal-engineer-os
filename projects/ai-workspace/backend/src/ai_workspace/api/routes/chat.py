@@ -9,7 +9,7 @@ from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
-from ai_workspace.services.chat_service import generate_mock_tokens
+from ai_workspace.services.chat_service import stream_mock_tokens
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -46,7 +46,7 @@ async def _stream_events(message: str) -> AsyncIterator[str]:
     """Adapt application tokens into the SSE transport contract."""
     try:
         token_count = 0
-        async for token in generate_mock_tokens(message):
+        async for token in stream_mock_tokens(message):
             yield _encode_sse_event("token", {"index": token_count, "text": token})
             token_count += 1
         yield _encode_sse_event("done", {"token_count": token_count})

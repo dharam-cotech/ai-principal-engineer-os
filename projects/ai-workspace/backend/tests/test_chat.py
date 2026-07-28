@@ -10,11 +10,11 @@ from fastapi.testclient import TestClient
 
 from ai_workspace.api.routes import chat as chat_route
 from ai_workspace.main import app
-from ai_workspace.services.chat_service import generate_mock_tokens
+from ai_workspace.services.chat_service import stream_mock_tokens
 
 
 async def _collect_mock_tokens(message: str) -> list[str]:
-    return [token async for token in generate_mock_tokens(message)]
+    return [token async for token in stream_mock_tokens(message)]
 
 
 def _parse_sse_events(body: str) -> list[tuple[str, dict[str, Any]]]:
@@ -71,7 +71,7 @@ def test_chat_stream_rejects_invalid_messages_before_generation(
     def should_not_be_called(message: str) -> AsyncIterator[str]:
         raise AssertionError(f"mock generation was called for {message!r}")
 
-    monkeypatch.setattr(chat_route, "generate_mock_tokens", should_not_be_called)
+    monkeypatch.setattr(chat_route, "stream_mock_tokens", should_not_be_called)
     client = TestClient(app)
 
     response = client.post("/api/v1/chat/stream", json=payload)

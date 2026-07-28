@@ -1165,7 +1165,7 @@ Capture interesting future topics here so they do not distract the current sprin
 - Current phase: Phase 1 — Production Python and Backend Foundations
 - Current sprint: Sprint 1
 - Current objective: Review the implemented FastAPI streaming vertical slice and preserve its evidence
-- Last completed task: Implemented and tested the `AI Workspace` health and deterministic SSE chat-stream endpoints
+- Last completed task: Implemented and tested the `AI Workspace` health and deterministic SSE chat-stream endpoints; renamed the mock async generator to `stream_mock_tokens()` for clearer ownership
 - Immediate next task: Perform the Sprint 1 code review against the approved vertical-slice design
 - Next review: Code review of the FastAPI vertical slice before any Sprint 1 scope expansion
 - Current assumptions:
