@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD013 MD033 -->
 # Design Review: <System or change>
 
 | Field | Value |
@@ -53,6 +54,14 @@ diagram when it conveys relationships more clearly than prose.>
 - **Prompt or adaptation:** <Ownership, testing, rollout>
 - **Output handling:** <Validation, grounding, guardrails, user experience>
 - **Feedback loop:** <Collection, review, and use>
+
+### Engineering judgment for relevant quality attributes
+
+For each relevant attribute, explain what it means in this system, why it matters now,
+the minimum control required now, the more advanced production approach, and why that
+advanced work is deferred. Ground the answer in current failure modes, scale
+assumptions, operational requirements, and the simplest credible implementation. Do
+not discuss attributes that are not relevant to the design.
 
 ### Data lifecycle
 

@@ -68,6 +68,10 @@ This section acts like an `AGENTS.md` for future AI assistants working in this r
 - Avoid introducing unnecessary technologies before the roadmap requires them.
 - Avoid changing long-term architectural decisions without evidence.
 - Use the roadmap as the default source of prioritisation.
+- When introducing a new engineering concept, explain it through the [Engineering Judgment Framework](#engineering-judgment-framework).
+- Do not introduce production-grade complexity merely to demonstrate a concept.
+- Recommend the smallest useful implementation for the current sprint.
+- Explicitly state what is deferred and what evidence would trigger its introduction.
 
 ### Review Philosophy
 
@@ -429,6 +433,47 @@ These are the operating principles that shape the roadmap and the day-to-day lea
 - Avoid premature Kubernetes, multi-agent systems, or unnecessary infrastructure.
 - Do not confuse framework knowledge with engineering capability.
 
+## Engineering Judgment Framework
+
+Learn meaningful engineering concepts in the context of the current system rather than
+memorising definitions. Whenever the residency introduces such a concept, evaluate it
+through these four questions:
+
+1. **What is it?**
+2. **Why does this system need it?**
+3. **When should it be introduced?**
+4. **How is it implemented in production?**
+
+Apply this framework especially to observability, security, latency, reliability,
+scalability, idempotency, backpressure, caching, retries, rate limiting, graceful
+degradation, transactions, queues, distributed tracing, evaluation, and cost control.
+
+The answers must be grounded in the current `AI Workspace` feature and sprint, actual
+failure modes, current scale assumptions, operational requirements, and the simplest
+credible implementation. The outcome should make clear what must be added now, what
+can remain minimal, what should be deliberately deferred, and what evidence would
+justify more complexity.
+
+### Example: Observability in Sprint 1
+
+**What is it?**
+The ability to understand the system’s behaviour from logs, metrics, traces, and
+externally visible outcomes.
+
+**Why do we need it?**
+We need enough information to diagnose failed requests and streaming errors without
+reproducing every issue locally.
+
+**When should we introduce it?**
+Sprint 1 should use minimal structured logging. Distributed tracing and dashboards
+should wait until external providers and multiple components create real diagnostic
+complexity.
+
+**How is it implemented in production?**
+Companies typically combine structured logs, request or correlation identifiers,
+metrics, tracing, dashboards, alerts, and service-level objectives. The exact stack
+depends on system complexity and operational needs.
+
 ## Repository integration
 
 This repository is already organised around the right long-term structure:
@@ -558,6 +603,7 @@ Use this checklist before substantial implementation or when a choice may be har
 - Latency
 - Cost
 - Scalability
+- For each relevant quality attribute, apply the [Engineering Judgment Framework](#engineering-judgment-framework): define what it means in this system, why it matters now, the minimum control required now, the more advanced production approach, and why that work is deferred.
 - Rollout
 - Reversibility
 - Unresolved questions
