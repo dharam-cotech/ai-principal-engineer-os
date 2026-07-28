@@ -1,118 +1,86 @@
 # AI Engineering Bible
 
-## Purpose
+# AI Principal Engineer Residency
 
-This document is the evolving reference for engineering AI systems well. It should
-capture durable judgment: principles, patterns, failure modes, evaluation practices,
-and operational lessons that have been tested through study or real work.
+**Engineer:** Anagh
 
-It is not a glossary, link dump, or substitute for primary documentation. Keep entries
-concise, evidence-aware, and explicit about the context in which they apply.
+## Mission
+Become a world-class **Principal AI Product Engineer** capable of building production AI products, AI SDKs and enterprise AI platforms, while remaining a hands-on engineer.
 
-## How to maintain this document
+---
 
-For each substantive entry:
+## Communication Contract
 
-- state the principle or pattern;
-- explain the conditions under which it applies;
-- identify trade-offs and known failure modes;
-- link to a project, ADR, measurement, or primary source;
-- record the date last validated when guidance may become stale.
+This document is the primary **source of truth** between:
 
-Use confidence labels where useful:
+- Engineer (Anagh)
+- ChatGPT (Mentor / Architect)
+- Codex (Implementation Partner)
 
-- **Established** — repeatedly supported by practice or strong evidence.
-- **Working belief** — useful so far but needs broader validation.
-- **Open question** — unresolved and paired with a way to investigate it.
+### Working Agreement
 
-## System framing
+- ChatGPT owns roadmap, architecture reviews, interview preparation and documentation.
+- Codex accelerates implementation, refactoring, tests and repetitive engineering work.
+- Every session ends with a **Session Update**.
+- Every sprint ends by updating **CONTINUE_FROM_HERE**.
+- Build > Read.
+- Production > Tutorials.
+- Architecture > Frameworks.
+- Understand > Memorize.
 
-> Describe how to decide whether a problem needs an AI component, what success means
-> for the complete system, and which non-AI baselines must be considered.
+---
 
-### Problem formulation
+## Current Goal
 
-> Capture reusable guidance for translating ambiguous product needs into measurable
-> AI tasks, constraints, and acceptance criteria.
+Become interview-ready for:
 
-### Build, buy, or compose
+1. AI Product Engineer
+2. Forward Deployed AI Engineer
+3. AI SDK Engineer
 
-> Record the criteria used to compare hosted models, open models, retrieval,
-> fine-tuning, deterministic software, and human-in-the-loop workflows.
+---
 
-## Data
+## Current Sprint
 
-### Data quality and provenance
+### Sprint 1 — Production AI Backend
 
-> Document practices for sourcing, licensing, lineage, representativeness, privacy,
-> versioning, and contamination controls.
+Goal:
+- Learn production Python while building.
+- Build a FastAPI backend.
+- Understand async programming.
+- Integrate an LLM.
+- Dockerize the service.
 
-### Dataset design
+Definition of Done:
+- Working API
+- Docker
+- README
+- Tests
+- Clean Git history
 
-> Capture patterns for training, evaluation, red-team, and production feedback data,
-> including how leakage and distribution shift are detected.
+---
 
-## Models and adaptation
+## Engineering Growth Journal
 
-### Model selection
+### Vocabulary Evolution
 
-> Record decision criteria such as capability, latency, cost, context limits,
-> deployability, safety, and vendor risk.
+| Original | Better Engineering Term |
+|-----------|-------------------------|
+| mediator | communication contract |
+| connect | integrate |
+| combine | compose / orchestrate |
 
-### Prompting, retrieval, and fine-tuning
+---
 
-> Document when each adaptation technique is appropriate, how it is evaluated, and
-> which operational complexity it introduces.
+## CONTINUE_FROM_HERE
 
-## Evaluation
+Status:
+Sprint 1 has started.
 
-### Evaluation strategy
+Next session:
+- Design FastAPI project structure.
+- Create the first endpoint.
+- Discuss architecture before implementation.
 
-> Define the relationship between offline evaluation, human review, online
-> experiments, guardrail metrics, and business outcomes.
-
-### Failure analysis
-
-> Capture a taxonomy for failure modes and a process for turning production incidents
-> into regression tests.
-
-## Architecture and operations
-
-### Reliability and observability
-
-> Document service-level objectives, tracing, model and prompt versioning, fallbacks,
-> retries, caching, rate limits, and graceful degradation.
-
-### Performance and cost
-
-> Record approaches for measuring and optimizing end-to-end latency, throughput,
-> token or accelerator usage, and unit economics.
-
-### Security, privacy, and safety
-
-> Capture threat models and controls for prompt injection, data exfiltration, unsafe
-> output, supply-chain risk, access control, retention, and auditability.
-
-## Technical leadership
-
-### Decision quality
-
-> Record how uncertainty, reversibility, organizational constraints, and evidence
-> affect the depth and timing of decisions.
-
-### Standards and leverage
-
-> Capture approaches that improve engineering quality across teams: paved paths,
-> reusable platforms, review mechanisms, mentoring, and clear technical narratives.
-
-## Open questions
-
-| Question | Why it matters | Investigation | Status |
-| --- | --- | --- | --- |
-| _Add a consequential unresolved question_ | _Impact if unresolved_ | _Experiment or evidence needed_ | Open |
-
-## Revision log
-
-| Date | Section | Change | Evidence |
-| --- | --- | --- | --- |
-| YYYY-MM-DD | _Section_ | _What changed and why_ | _Project, ADR, or source_ |
+Questions:
+(None yet)
