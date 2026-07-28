@@ -35,7 +35,7 @@ SSE Response
 
 ## Scope
 
-- A FastAPI service located in `backend/`, using Python 3.13 and `uv`.
+- A FastAPI service located in `projects/ai-workspace/backend/`, using Python 3.13 and `uv`.
 - `GET /api/v1/health` for process health.
 - `POST /api/v1/chat/stream` for validated, mock token streaming over SSE.
 - Typed request models and documented API error behaviour.
@@ -73,7 +73,7 @@ This is deliberate sequencing, not missing architecture. The [Definition of Done
 
 | Decision | Status | Rationale |
 | --- | --- | --- |
-| Backend location is `backend/` | Accepted | Keeps the implementation separate from the residency handbook while preserving a single repository. |
+| Backend location is `projects/ai-workspace/backend/` | Accepted | Keeps the implementation with its flagship-project evidence while preserving a single repository. |
 | Runtime is Python 3.13 | Accepted | Establishes the current Python baseline for Sprint 1. |
 | Dependency manager is `uv` | Accepted | Provides a reproducible, modern Python dependency workflow. |
 | Product name is AI Workspace | Accepted | This is the flagship product named by the execution plan. |
@@ -232,7 +232,7 @@ environment secrets are permitted in the test suite.
 
 ## Acceptance Criteria
 
-- [ ] `backend/` contains the agreed Python 3.13 and `uv` project configuration.
+- [ ] `projects/ai-workspace/backend/` contains the agreed Python 3.13 and `uv` project configuration.
 - [ ] The service exposes `GET /api/v1/health` and returns the documented `200` response.
 - [ ] The service exposes `POST /api/v1/chat/stream` and validates `ChatStreamRequest` before beginning a stream.
 - [ ] A valid chat request receives the documented SSE headers and a deterministic sequence of `token` events followed by exactly one `done` event.
@@ -253,7 +253,7 @@ environment secrets are permitted in the test suite.
 ## Proposed File Structure
 
 ```text
-backend/
+projects/ai-workspace/backend/
 ├── pyproject.toml
 ├── src/
 │   └── ai_workspace/
@@ -303,7 +303,7 @@ interfaces.
 
 ## Implementation Sequence
 
-1. Initialize the `backend/` project with Python 3.13, `uv`, FastAPI, and test tooling.
+1. Initialize the `projects/ai-workspace/backend/` project with Python 3.13, `uv`, FastAPI, and test tooling.
 2. Create the application factory or application entry point and register the `/api/v1` router.
 3. Implement and test the health contract.
 4. Implement `ChatStreamRequest` validation and test invalid-request behaviour.

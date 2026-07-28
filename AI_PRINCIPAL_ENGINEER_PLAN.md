@@ -1162,27 +1162,27 @@ Capture interesting future topics here so they do not distract the current sprin
 
 ## CONTINUE_FROM_HERE
 
-- Current phase: Phase 0 — Operating Foundation
-- Current sprint: Establish continuity and prepare Sprint 1
-- Current objective: Finalise this execution plan and begin production Python/FastAPI work
-- Last completed task: Repository structure created and committed
-- Immediate next task: Review the first FastAPI vertical slice plan and decide whether the proposed stack can be accepted
-- Next review: FastAPI vertical-slice architecture review before Sprint 1 implementation
+- Current phase: Phase 1 — Production Python and Backend Foundations
+- Current sprint: Sprint 1
+- Current objective: Review the implemented FastAPI streaming vertical slice and preserve its evidence
+- Last completed task: Implemented and tested the `AI Workspace` health and deterministic SSE chat-stream endpoints
+- Immediate next task: Perform the Sprint 1 code review against the approved vertical-slice design
+- Next review: Code review of the FastAPI vertical slice before any Sprint 1 scope expansion
 - Current assumptions:
   - `AI Workspace` remains the flagship product.
-  - Sprint 1 starts with a small FastAPI vertical slice.
-  - Python, FastAPI, `uv`, PostgreSQL, `pgvector`, SSE, and Docker remain
-    `Proposed` until reviewed.
+  - The first vertical slice uses FastAPI, Python 3.13, `uv`, and SSE in
+    `projects/ai-workspace/backend/`.
+  - Real providers, persistence, authentication, Redis, Docker, and CI remain deferred.
 - Files most likely to change next:
   - [AI_PRINCIPAL_ENGINEER_PLAN.md](AI_PRINCIPAL_ENGINEER_PLAN.md)
-  - [ROADMAP.md](docs/ROADMAP.md)
-  - `projects/ai-workspace/README.md`
-  - `templates/ADR_TEMPLATE.md`
+  - `projects/ai-workspace/backend/src/ai_workspace/api/routes/chat.py`
+  - `projects/ai-workspace/backend/tests/test_chat.py`
+  - `projects/ai-workspace/docs/sprint-01-backend-vertical-slice.md`
 - Active branch: `main`
 - Current blockers: None
 - Open decisions: See [Decision History](#decision-history)
 - Relevant files: [AI_PRINCIPAL_ENGINEER_PLAN_SPEC.md](AI_PRINCIPAL_ENGINEER_PLAN_SPEC.md), [AI Principal Engineer Plan](AI_PRINCIPAL_ENGINEER_PLAN.md), [AI Engineering Bible](docs/AI_ENGINEERING_BIBLE.md), [Career Target](docs/CAREER_TARGET.md), [Learning Principles](docs/LEARNING_PRINCIPLES.md), [Roadmap](docs/ROADMAP.md), [Project Template](templates/PROJECT_TEMPLATE.md), [ADR Template](templates/ADR_TEMPLATE.md), [Design Review Template](templates/DESIGN_REVIEW.md)
-- Next highest-leverage action: Review and commit this plan, then design the first FastAPI vertical slice
-- What the mentor should do first: Review the initial FastAPI architecture and explain only the immediate next step
-- What Codex should do first: Do not implement until the first vertical-slice plan is approved
+- Next highest-leverage action: Review the implementation against the design and record only evidence-backed follow-ups
+- What the mentor should do first: Review the FastAPI implementation and explain only the highest-leverage improvement
+- What Codex should do first: Do not expand the slice until its code review is complete
 - Last updated date: 2026-07-28
