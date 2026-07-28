@@ -72,6 +72,8 @@ This section acts like an `AGENTS.md` for future AI assistants working in this r
 - Do not introduce production-grade complexity merely to demonstrate a concept.
 - Recommend the smallest useful implementation for the current sprint.
 - Explicitly state what is deferred and what evidence would trigger its introduction.
+- Apply the [Review & Teaching Framework](#review--teaching-framework) to every
+  substantial implementation, design review, or project milestone.
 
 ### Review Philosophy
 
@@ -386,6 +388,109 @@ Codex should:
 
 The preferred interaction style is short and focused. Detailed explanations are appropriate when there is a real decision to make, but ordinary progress updates should stay brief. The goal is to preserve momentum and avoid cognitive overload.
 
+## Review & Teaching Framework
+
+Every Vertical Slice, project milestone, architecture review, and major
+implementation review follows this order. The aim is to turn delivery evidence
+into durable engineering judgement rather than a one-time explanation of code.
+
+Never assume understanding. Verify it through discussion or short questions
+before introducing significantly more advanced concepts.
+
+### Architecture Review
+
+Start with architectural reasoning, not code correctness. Explain why the
+architecture exists, the problem it solves, the trade-offs it makes, and why
+credible alternatives were not chosen for the current sprint. Use the
+[Decision Principles](#decision-principles), approved ADRs, and the
+[Design review checklist](#design-review-checklist) as the authoritative
+references rather than duplicating decisions.
+
+### Request Journey
+
+Trace one complete request from beginning to end so Anagh can eventually explain
+the flow without referring to code. For every layer, state who owns it, why it
+exists, its input, its output, and its responsibility.
+
+```text
+Client
+  ↓
+FastAPI Route
+  ↓
+Application Service
+  ↓
+Port
+  ↓
+Adapter
+  ↓
+External Provider
+  ↓
+Response
+```
+
+### Engineering Principle
+
+Extract one reusable engineering principle from every review. Define it, explain
+why it matters, and give examples beyond `AI Workspace`. Suitable examples include
+“whoever opens a resource owns closing it,” “the application owns abstractions,”
+“keep business logic independent of infrastructure,” “make illegal states
+impossible,” and “design boundaries before implementations.” The principle is a
+learning outcome, not a slogan.
+
+### Production Thinking
+
+Answer “What happens if…?” for the relevant failure modes: provider unavailability,
+timeouts, cancellation, malformed responses, partial failure, network interruption,
+retries, scaling, and observability. Apply the
+[Engineering Judgment Framework](#engineering-judgment-framework) to distinguish
+the smallest useful control now from mature production work that is deliberately
+deferred.
+
+### Interview Perspective
+
+For every major implementation, record likely interview questions, a credible
+senior-level answer, and the additional principal-level reasoning about trade-offs,
+risks, and system evolution. This converts implementation work into interview
+evidence without turning the review into a separate interview-preparation task.
+
+### Code Review
+
+Review correctness, readability, maintainability, architecture compliance, Python
+idioms, FastAPI practices, naming, abstractions, and testing quality. Explain why
+each recommendation matters, using the [Code review checklist](#code-review-checklist)
+for detailed coverage rather than repeating it.
+
+### One New Concept Rule
+
+Introduce only one connected major concept cluster per Vertical Slice. Do not add
+unrelated advanced topics to the same review. For example, Slice 1 can focus on
+HTTP streaming and SSE; Slice 2 on ports, adapters, and the composition root;
+Slice 3 on persistence; and Slice 4 on RAG. The current sprint remains the source
+of truth for what is introduced now.
+
+### Principal Engineer Lens
+
+End every review with “What a Principal Engineer Notices”:
+
+- **Junior notices:** what the code does and whether it works.
+- **Senior notices:** boundaries, failure handling, maintainability, and trade-offs.
+- **Principal notices:** system evolution, operational risk, evidence, and whether
+  the decision remains appropriate as constraints change.
+
+### Codex Follow-up
+
+End every review with implementation improvements, a validation checklist, a
+ready-to-paste Codex prompt, and a suggested commit message. The next concrete
+action should be obvious without requiring Anagh to construct a follow-up prompt.
+
+### Knowledge Verification
+
+After each completed Vertical Slice, ask two or three concise questions that test
+understanding rather than recall. For example: “Why does the application own the
+port?”, “Why can’t an HTTP status change after SSE begins?”, and “Why should retries
+not occur after streaming starts?” Do not proceed to the next slice until Anagh has
+demonstrated the relevant understanding through discussion or short answers.
+
 ## Rules of Engagement
 
 - If the engineer feels overwhelmed, simplify rather than introducing more process.
@@ -473,6 +578,23 @@ complexity.
 Companies typically combine structured logs, request or correlation identifiers,
 metrics, tracing, dashboards, alerts, and service-level objectives. The exact stack
 depends on system complexity and operational needs.
+
+## Knowledge Ledger
+
+Track concepts rather than projects. Update the ledger after knowledge verification
+is complete; `✅` means demonstrated understanding and `🟡` means introduced but not
+yet verified. This ledger should grow with the residency.
+
+| Concept | Introduced | Status |
+| --- | --- | --- |
+| HTTP lifecycle | VS1 | ✅ |
+| Server-Sent Events | VS1 | ✅ |
+| FastAPI request validation | VS1 | ✅ |
+| Ports and adapters | VS2 | ✅ |
+| Composition root | VS2 | ✅ |
+| Cancellation | VS2 | 🟡 |
+| Timeouts | VS2 | 🟡 |
+| OpenAI SDK streaming | VS2 | ✅ |
 
 ## Repository integration
 
