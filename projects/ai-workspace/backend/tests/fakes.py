@@ -15,13 +15,16 @@ class FakeChatStream(ChatModelStream):
         texts: list[str],
         usage: Usage | None = None,
         error: Exception | None = None,
+        close_error: Exception | None = None,
         block_after_texts: bool = False,
     ) -> None:
         self._texts = texts
         self._usage = usage
         self._error = error
+        self._close_error = close_error
         self._block_after_texts = block_after_texts
         self.closed = False
+        self.close_calls = 0
 
     @property
     def usage(self) -> Usage | None:
@@ -39,7 +42,10 @@ class FakeChatStream(ChatModelStream):
             raise self._error
 
     async def close(self) -> None:
+        self.close_calls += 1
         self.closed = True
+        if self._close_error is not None:
+            raise self._close_error
 
 
 class FakeChatModel:

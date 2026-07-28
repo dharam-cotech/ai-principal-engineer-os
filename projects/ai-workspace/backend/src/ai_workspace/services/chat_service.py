@@ -119,6 +119,7 @@ class ChatApplicationService:
         token_count = 0
         first_token_recorded = False
         completed = False
+        primary_error: BaseException | None = None
         try:
             async for delta in stream:
                 if not first_token_recorded:
@@ -130,21 +131,33 @@ class ChatApplicationService:
                 token_count += 1
                 yield delta.text
             completed = True
-        except asyncio.CancelledError:
+        except asyncio.CancelledError as error:
+            primary_error = error
             logger.info("chat stream cancelled token_count=%d", token_count)
             raise
         except ChatModelError as error:
+            primary_error = error
             logger.warning(
                 "chat stream failed category=%s token_count=%d",
                 error.category,
                 token_count,
             )
             raise
-        except Exception:
+        except Exception as error:
+            primary_error = error
             logger.error("chat stream failed category=unexpected token_count=%d", token_count)
             raise
         finally:
-            await stream.close()
+            try:
+                await stream.close()
+            except asyncio.CancelledError:
+                logger.error("chat stream cleanup failed category=cleanup")
+                if primary_error is None:
+                    raise
+            except Exception as cleanup_error:
+                logger.error("chat stream cleanup failed category=cleanup")
+                if primary_error is None:
+                    raise ChatModelUnexpectedError() from cleanup_error
             if completed:
                 usage = stream.usage
                 logger.info(

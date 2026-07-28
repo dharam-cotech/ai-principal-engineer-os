@@ -1,5 +1,7 @@
 """OpenAI Responses API adapter for the chat model port."""
 
+import asyncio
+import logging
 from collections.abc import AsyncIterator, Callable
 from typing import Any
 
@@ -18,17 +20,20 @@ from openai import (
 
 from ai_workspace.services.chat_service import (
     ChatModelConfigurationError,
+    ChatModelError,
     ChatModelPort,
     ChatModelRateLimitError,
     ChatModelRequestError,
     ChatModelStream,
     ChatModelTimeoutError,
     ChatModelUnavailableError,
+    ChatModelUnexpectedError,
     TextDelta,
     Usage,
 )
 
 AsyncClientFactory = Callable[..., Any]
+logger = logging.getLogger(__name__)
 
 
 class OpenAIChatAdapter(ChatModelPort):
@@ -68,8 +73,17 @@ class OpenAIChatAdapter(ChatModelPort):
                 input=message,
                 stream=True,
             )
+        except asyncio.CancelledError:
+            try:
+                await client.close()
+            except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                logger.error("openai setup cleanup failed category=cleanup")
+            raise
         except Exception as error:
-            await client.close()
+            try:
+                await client.close()
+            except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                logger.error("openai setup cleanup failed category=cleanup")
             raise _translate_openai_error(error) from error
         return OpenAIChatStream(stream=stream, client=client)
 
@@ -112,10 +126,27 @@ class OpenAIChatStream(ChatModelStream):
         if self._closed:
             return
         self._closed = True
+        cleanup_error: Exception | None = None
+        cancellation_error: asyncio.CancelledError | None = None
         try:
             await self._stream.close()
-        finally:
+        except asyncio.CancelledError as error:
+            cancellation_error = error
+        except Exception as error:  # noqa: BLE001
+            cleanup_error = error
+        try:
             await self._client.close()
+        except asyncio.CancelledError as error:
+            cancellation_error = error
+        except Exception as error:  # noqa: BLE001
+            if cleanup_error is None:
+                cleanup_error = error
+        if cleanup_error is not None or cancellation_error is not None:
+            logger.error("openai stream cleanup failed category=cleanup")
+        if cancellation_error is not None:
+            raise cancellation_error
+        if cleanup_error is not None:
+            raise _translate_openai_error(cleanup_error) from cleanup_error
 
 
 def _usage_from_response(response: Any) -> Usage | None:
@@ -129,7 +160,7 @@ def _usage_from_response(response: Any) -> Usage | None:
     )
 
 
-def _translate_openai_error(error: Exception) -> Exception:
+def _translate_openai_error(error: Exception) -> ChatModelError:
     if isinstance(error, (AuthenticationError, PermissionDeniedError)):
         return ChatModelConfigurationError()
     if isinstance(error, APITimeoutError):
@@ -140,4 +171,4 @@ def _translate_openai_error(error: Exception) -> Exception:
         return ChatModelRequestError()
     if isinstance(error, (APIConnectionError, APIStatusError, APIError)):
         return ChatModelUnavailableError()
-    return error
+    return ChatModelUnexpectedError()
