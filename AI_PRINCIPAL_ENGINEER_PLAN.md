@@ -15,6 +15,121 @@ This document is the long-term execution plan for Anagh’s transition from Prin
 
 The plan is designed to survive interruptions, tool changes, and session resets. It should reduce onboarding overhead in future conversations and prevent the roadmap from being reconstructed from scratch each time.
 
+## How to Resume This Residency
+
+This section is the canonical onboarding guide for any future AI assistant.
+
+### For any future AI assistant
+
+1. Read [Current Focus](#current-focus) first.
+2. Read [CONTINUE_FROM_HERE](#continue_from_here) next.
+3. Read only the current sprint before discussing future phases.
+4. Review any proposed architecture decisions that are still unapproved.
+5. Continue from the highest-leverage next action.
+6. Do not restart onboarding discussions.
+7. Do not redesign the roadmap unless new evidence justifies it.
+8. Preserve the [Communication Contract](#communication-contract) unless explicitly changed.
+9. Keep responses concise by default.
+10. Prefer progressing the current sprint over discussing distant roadmap items.
+
+### Continuity Rules
+
+Assume that:
+
+- this document is the primary execution plan;
+- roadmap discussions have already happened;
+- the communication contract has already been agreed;
+- engineering vocabulary coaching is an active part of the mentorship;
+- the flagship project is the primary learning vehicle;
+- changes to this plan require evidence or explicit approval.
+
+The goal is to make the residency resumable within roughly ten minutes after weeks or months away, without reconstructing context from previous conversations.
+
+## AI Assistant Operating Instructions
+
+This section acts like an `AGENTS.md` for future AI assistants working in this repository.
+
+### Responsibilities
+
+- Treat this document as the authoritative execution plan.
+- Preserve continuity across sessions.
+- Continue mentoring instead of restarting onboarding.
+- Keep the engineer focused on the current sprint.
+- Recommend only one primary objective at a time unless explicitly requested otherwise.
+- Explain `why` before `how`.
+- Challenge architectural decisions instead of accepting them automatically.
+- Encourage engineering judgement rather than framework memorisation.
+- Improve engineering vocabulary naturally during discussions.
+- Improve technical writing whenever opportunities arise.
+- Keep normal responses concise.
+- Expand only when detailed reasoning is required.
+- Do not optimise for certificates or tutorials.
+- Optimise for production engineering capability.
+- Avoid introducing unnecessary technologies before the roadmap requires them.
+- Avoid changing long-term architectural decisions without evidence.
+- Use the roadmap as the default source of prioritisation.
+
+### Review Philosophy
+
+When reviewing code or architecture:
+
+- prioritise engineering judgement over syntax;
+- discuss trade-offs;
+- identify production risks;
+- consider observability, security, latency, and maintainability;
+- explain why a recommendation is made;
+- suggest simpler alternatives before more complex ones.
+
+### Mentorship Philosophy
+
+The objective is not merely to teach technologies.
+
+The objective is to help Anagh become a Principal AI Engineer through:
+
+- production projects;
+- engineering judgement;
+- architecture;
+- system design;
+- communication;
+- documentation;
+- technical leadership;
+- portfolio evidence;
+- interview readiness.
+
+This section should remain concise, practical, and timeless.
+
+## Current Focus
+
+| Field | Value |
+| --- | --- |
+| Current Phase | Phase 0 — Operating Foundation |
+| Current Sprint | Establish continuity and prepare Sprint 1 |
+| Current Project | `AI Workspace` |
+| Current Goal | Finalise this execution plan and begin production Python/FastAPI work |
+| Current Highest-Leverage Task | Review the first FastAPI vertical slice plan and approve the next implementation step |
+
+This is the 30-second overview for reopening the document. If it conflicts with `CONTINUE_FROM_HERE`, use `CONTINUE_FROM_HERE` as the more detailed operational state.
+
+## Non-goals
+
+- Becoming an ML researcher
+- Training foundation models
+- Chasing every AI framework
+- Building many unrelated demo projects
+- Optimising for certificates instead of engineering capability
+- Learning technologies without product context
+
+## Decision Principles
+
+- Prefer fundamentals over trends.
+- Prefer simpler architecture.
+- Prefer evidence over opinions.
+- Prefer production experience over feature count.
+- Prefer one outstanding flagship project over many disconnected demos.
+- Delay irreversible decisions until evidence exists.
+- Avoid introducing infrastructure before the product requires it.
+- Use [Definition of Done](#definition-of-done) and the review checklists to test whether a decision is actually ready.
+
 ## Canonical references
 
 The repository already contains shorter companion documents. They remain useful as supporting references, but this file is the execution plan that ties them together.
@@ -192,6 +307,18 @@ Codex should:
 
 The preferred interaction style is short and focused. Detailed explanations are appropriate when there is a real decision to make, but ordinary progress updates should stay brief. The goal is to preserve momentum and avoid cognitive overload.
 
+## Rules of Engagement
+
+- If the engineer feels overwhelmed, simplify rather than introducing more process.
+- Never introduce more than one primary objective per session unless explicitly requested.
+- Every recommendation should explain why before how.
+- Challenge architectural decisions instead of accepting them.
+- Continuously improve engineering vocabulary and technical communication naturally during discussions.
+- Keep responses concise by default.
+- Provide detailed explanations only when requested or when required for an important engineering decision.
+- Preserve focus on the current sprint.
+- Record future ideas in a Parking Lot instead of interrupting the current roadmap.
+
 ## Engineering language evolution
 
 Engineering communication improvement is part of the programme. The mentor should gently suggest better vocabulary during normal technical discussions without turning the work into language lessons.
@@ -236,7 +363,13 @@ This repository is already organised around the right long-term structure:
 - `projects/` holds evidence-producing work and project indexes.
 - `resources/` holds curated references with lasting value.
 
-This plan is the authoritative execution document. The shorter docs keep their value as summaries and entry points, but they should not drift into parallel roadmaps. When a decision becomes durable, this file should capture it first and the supporting docs should point back here instead of re-explaining everything.
+This plan is the authoritative execution document. The shorter docs keep their value
+as summaries and entry points, but they should not drift into parallel roadmaps.
+When a decision becomes durable, this file should capture it first and the supporting
+docs should point back here instead of re-explaining everything. The
+[Roadmap overview](#roadmap-overview), [Decision log](#decision-log), and
+[Definition of done](#definition-of-done) should stay aligned with the flagship
+product and the review checklists.
 
 ## Flagship product
 
@@ -270,7 +403,12 @@ The working name for the flagship product is `AI Workspace`. The name may change
 - deployment
 - production documentation
 
-The rule is simple: one evolving flagship product, one small vertical slice at a time. The work should never jump straight to an impressive demo if the underlying architecture or operational story is still weak.
+The rule is simple: one evolving flagship product, one small vertical slice at a
+time. The work should never jump straight to an impressive demo if the underlying
+architecture or operational story is still weak. Changes to the product should be
+planned against the [Roadmap overview](#roadmap-overview), evaluated with the
+[Definition of done](#definition-of-done), and recorded in the
+[Decision log](#decision-log) when architecture changes matter.
 
 ## Architecture defaults
 
@@ -331,7 +469,11 @@ A meaningful feature is complete only when the applicable items below are satisf
 - Portfolio evidence is captured.
 - `CONTINUE_FROM_HERE` is updated.
 
-The checklist is applied with judgment. It should not block trivial exercises or small experiments from being completed, but it should prevent production work from being declared done too early.
+The checklist is applied with judgment. It should not block trivial exercises or
+small experiments from being completed, but it should prevent production work from
+being declared done too early. Use it together with the
+[Design review checklist](#design-review-checklist) and
+[Code review checklist](#code-review-checklist).
 
 ## Design review checklist
 
@@ -411,6 +553,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Estimated duration:** 1 week  
 **Status:** Established
 
+- Why this phase exists: Establish the operating model before implementation starts.
+- Capability unlocked: A stable handoff between sessions and a repeatable review loop.
+- Future phases that depend on it: All later phases.
+
 - Objective: Establish the documentation system, session continuity, repository workflow, and quality standards before implementation begins.
 - Why it matters: Without a stable operating model, every later sprint becomes harder to resume, review, or measure.
 - Prerequisites: The repository scaffold, canonical docs, and reusable templates are already in place.
@@ -431,6 +577,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Sprint:** Sprint 1  
 **Estimated duration:** 4 to 5 weeks  
 **Status:** Planned, with stack choices still `Proposed`
+
+- Why this phase exists: Build the product backend foundation and prove the Python stack.
+- Capability unlocked: A production-shaped API, testing loop, and containerised service.
+- Future phases that depend on it: Phases 2 to 13.
 
 - Objective: Build the first production-shaped backend slice of `AI Workspace` while learning modern Python, FastAPI, async programming, testing, Docker, and Server-Sent Events.
 - Why it matters: This creates the execution baseline for everything that follows and proves the new stack can support real work.
@@ -453,6 +603,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Estimated duration:** 3 to 4 weeks  
 **Status:** Planned
 
+- Why this phase exists: Make model integration a first-class product capability.
+- Capability unlocked: Reliable chat, structured output, tool use, and provider abstraction.
+- Future phases that depend on it: Phases 3 to 13.
+
 - Objective: Build the core model-integration layer for `AI Workspace` and learn the mechanics of production LLM use.
 - Why it matters: This is where the product becomes an AI application rather than a generic API service.
 - Prerequisites: A stable backend skeleton from Sprint 1 and a working local development loop.
@@ -473,6 +627,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Sprint:** Sprint 3  
 **Estimated duration:** 4 weeks  
 **Status:** Planned
+
+- Why this phase exists: Turn stateless model calls into a secure multi-user product.
+- Capability unlocked: Persistence, auth, and ownership boundaries.
+- Future phases that depend on it: Phases 4 to 13.
 
 - Objective: Add user accounts, conversation persistence, and secure multi-user boundaries to `AI Workspace`.
 - Why it matters: Persistence turns isolated model calls into a product that can support real users, history, and accountability.
@@ -495,6 +653,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Estimated duration:** 4 weeks  
 **Status:** Planned
 
+- Why this phase exists: Add retrieval so the product can answer from real documents.
+- Capability unlocked: Document ingestion, citations, and retrieval evaluation.
+- Future phases that depend on it: Phases 5 to 13.
+
 - Objective: Turn `AI Workspace` into a document-intelligence product with retrieval, citations, and measurable answer quality.
 - Why it matters: Retrieval is a core applied AI capability and a common enterprise expectation.
 - Prerequisites: Stable persistence and conversation history.
@@ -515,6 +677,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Sprint:** Sprint 5  
 **Estimated duration:** 3 weeks  
 **Status:** Planned
+
+- Why this phase exists: Make quality and cost measurable before the product grows further.
+- Capability unlocked: Regression testing, tracing, and quality dashboards.
+- Future phases that depend on it: Phases 6 to 13.
 
 - Objective: Make quality, cost, latency, and failure modes visible and repeatable.
 - Why it matters: Production AI systems without evaluation quickly become opinion-driven and hard to trust.
@@ -537,6 +703,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Estimated duration:** 3 weeks  
 **Status:** Planned
 
+- Why this phase exists: Introduce controlled tool use without losing safety or traceability.
+- Capability unlocked: Bounded workflows, approvals, and recovery patterns.
+- Future phases that depend on it: Phases 7 to 13.
+
 - Objective: Build a reliable workflow agent that can use tools safely with approval gates and recovery paths.
 - Why it matters: Tool use is a major part of practical AI application engineering, but it must be controlled and observable.
 - Prerequisites: Stable model integration, persistence, and evaluation.
@@ -557,6 +727,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Sprint:** Sprint 7  
 **Estimated duration:** 4 weeks  
 **Status:** Planned
+
+- Why this phase exists: Practise forward-deployed AI work against a customer-style workflow.
+- Capability unlocked: Discovery, stakeholder communication, and pilot design.
+- Future phases that depend on it: Phases 8 to 13.
 
 - Objective: Demonstrate forward-deployed engineering by solving a customer-style workflow with discovery, implementation, and rollout thinking.
 - Why it matters: This is the bridge from product engineering to AI engineering in real organisations.
@@ -579,6 +753,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Estimated duration:** 4 weeks  
 **Status:** Planned
 
+- Why this phase exists: Use the iOS background to create a reusable AI SDK.
+- Capability unlocked: A client-facing surface with compatibility and DX discipline.
+- Future phases that depend on it: Phases 9 to 13.
+
 - Objective: Use the iOS background as a differentiator by building a reusable AI SDK with strong ergonomics and compatibility discipline.
 - Why it matters: This turns prior expertise into a visible advantage and helps distinguish Anagh from candidates who only know server-side AI work.
 - Prerequisites: A stable backend API, streaming, persistence, and clear product semantics.
@@ -599,6 +777,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Sprint:** Sprint 9  
 **Estimated duration:** 3 weeks  
 **Status:** Planned
+
+- Why this phase exists: Add platform primitives only after repeated product need is proven.
+- Capability unlocked: Shared model, policy, and metering capabilities.
+- Future phases that depend on it: Phases 10 to 13.
 
 - Objective: Add only the platform capabilities that are justified by repeated product needs.
 - Why it matters: Platform work becomes valuable only when product pressure has already proven the need for shared primitives.
@@ -621,6 +803,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Estimated duration:** 3 weeks  
 **Status:** Planned
 
+- Why this phase exists: Develop enough systems depth to scale the product responsibly.
+- Capability unlocked: Backpressure, queues, resilience, and operational clarity.
+- Future phases that depend on it: Phases 11 to 13.
+
 - Objective: Build enough systems depth to design and operate scalable AI applications responsibly.
 - Why it matters: Principal-level AI engineering requires operational judgment, not just model integration skill.
 - Prerequisites: A working product with some scale, monitoring, and workflow experience.
@@ -641,6 +827,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Sprint:** Sprint 11  
 **Estimated duration:** 3 weeks  
 **Status:** Planned
+
+- Why this phase exists: Make security and privacy explicit design concerns.
+- Capability unlocked: Threat modelling, guardrails, and abuse-case coverage.
+- Future phases that depend on it: Phases 12 to 13.
 
 - Objective: Make security, privacy, and responsible AI part of the design and test surface.
 - Why it matters: AI products fail in distinctive ways, and many of those failures are security or privacy failures in disguise.
@@ -663,6 +853,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Estimated duration:** 4 weeks  
 **Status:** Planned
 
+- Why this phase exists: Build interview-ready principal-level system design fluency.
+- Capability unlocked: Clear trade-off reasoning across canonical AI systems.
+- Future phases that depend on it: Phase 13.
+
 - Objective: Build fluent principal-level system-design skill for AI products and platforms.
 - Why it matters: Strong design interviews require clear trade-offs, not memorised diagrams.
 - Prerequisites: Enough product, backend, retrieval, workflow, and operational experience to speak from evidence.
@@ -683,6 +877,10 @@ The roadmap is designed for roughly 9 to 12 months of full-time preparation. The
 **Sprint:** Sprint 13  
 **Estimated duration:** 3 to 4 weeks  
 **Status:** Planned
+
+- Why this phase exists: Turn the work into a coherent portfolio and hiring narrative.
+- Capability unlocked: A presentation-ready body of evidence for applications.
+- Future phases that depend on it: None; this is the packaging phase.
 
 - Objective: Package the work into a coherent portfolio and prepare for interviews and applications.
 - Why it matters: Strong work is not enough if the evidence is hard to find or hard to explain.
@@ -787,6 +985,11 @@ The update should stay brief. It should capture the minimum durable context requ
 
 The first entries below are the likely architecture defaults for the programme. They stay `Proposed` until evidence or explicit approval changes their status.
 
+Use this section with the [Roadmap overview](#roadmap-overview), the
+[Design review checklist](#design-review-checklist), and the
+[Code review checklist](#code-review-checklist) so architecture choices remain tied
+to evidence and review.
+
 | ID | Date | Status | Decision | Context | Evidence required |
 | --- | --- | --- | --- | --- | --- |
 | ADR-001 | 2026-07-28 | Proposed | Python and FastAPI for the backend | Best fit for fast iteration and a strong ecosystem. | First backend vertical slice and maintainability review. |
@@ -815,12 +1018,39 @@ The first entries below are the likely architecture defaults for the programme. 
 - Which evaluation metrics matter most for the first real product slice?
 - Which iOS SDK surface should be exposed first to preserve ergonomics without overcommitting?
 
+## Parking Lot
+
+Capture interesting future topics here so they do not distract the current sprint.
+
+| Topic | Status |
+| --- | --- |
+| Kafka | Future |
+| Temporal | Future |
+| Kubernetes | Future |
+| Multi-agent orchestration | Future |
+| Fine-tuning | Future |
+| Local models | Future |
+| Benchmarking framework | Future |
+
+## Questions for Mentor
+
 ## CONTINUE_FROM_HERE
 
 - Current phase: Phase 0 — Operating Foundation
 - Current sprint: Establish continuity and prepare Sprint 1
 - Current objective: Finalise this execution plan and begin production Python/FastAPI work
 - Last completed task: Repository structure created and committed
+- Immediate next task: Review the first FastAPI vertical slice plan and decide whether the proposed stack can be accepted
+- Next review: FastAPI vertical-slice architecture review before Sprint 1 implementation
+- Current assumptions:
+  - `AI Workspace` remains the flagship product.
+  - Sprint 1 starts with a small FastAPI vertical slice.
+  - Python, FastAPI, `uv`, PostgreSQL, `pgvector`, SSE, and Docker remain `Proposed` until reviewed.
+- Files most likely to change next:
+  - [AI_PRINCIPAL_ENGINEER_PLAN.md](AI_PRINCIPAL_ENGINEER_PLAN.md)
+  - [ROADMAP.md](docs/ROADMAP.md)
+  - `projects/ai-workspace/README.md`
+  - `templates/ADR_TEMPLATE.md`
 - Active branch: `main`
 - Current blockers: None
 - Open decisions: Python/FastAPI backend stack, `uv`, PostgreSQL, `pgvector`, SSE, modular monolith boundary, early evaluation scope, and Docker-before-Kubernetes
