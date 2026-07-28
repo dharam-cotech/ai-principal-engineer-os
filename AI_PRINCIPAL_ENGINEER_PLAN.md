@@ -1164,25 +1164,27 @@ Capture interesting future topics here so they do not distract the current sprin
 
 - Current phase: Phase 1 — Production Python and Backend Foundations
 - Current sprint: Sprint 1
-- Current objective: Review the implemented FastAPI streaming vertical slice and preserve its evidence
-- Last completed task: Implemented and tested the `AI Workspace` health and deterministic SSE chat-stream endpoints; renamed the mock async generator to `stream_mock_tokens()` for clearer ownership
-- Immediate next task: Perform the Sprint 1 code review against the approved vertical-slice design
-- Next review: Code review of the FastAPI vertical slice before any Sprint 1 scope expansion
+- Current objective: Review the provider-backed FastAPI streaming slice and preserve its evidence
+- Last completed task: Implemented and tested OpenAI-backed streaming with safe pre-stream errors, cancellation cleanup, and unchanged SSE contracts
+- Immediate next task: Perform the Sprint 1 code review against both approved vertical-slice designs
+- Next review: Code review of the OpenAI streaming slice before any Sprint 1 scope expansion
 - Current assumptions:
   - `AI Workspace` remains the flagship product.
   - The first vertical slice uses FastAPI, Python 3.13, `uv`, and SSE in
     `projects/ai-workspace/backend/`.
-  - Real providers, persistence, authentication, Redis, Docker, and CI remain deferred.
+  - OpenAI is the first provider through one SDK adapter; the model remains environment-configurable.
+  - Persistence, authentication, Redis, Docker, CI, additional providers, and provider routing remain deferred.
 - Files most likely to change next:
   - [AI_PRINCIPAL_ENGINEER_PLAN.md](AI_PRINCIPAL_ENGINEER_PLAN.md)
   - `projects/ai-workspace/backend/src/ai_workspace/api/routes/chat.py`
-  - `projects/ai-workspace/backend/tests/test_chat.py`
-  - `projects/ai-workspace/docs/sprint-01-backend-vertical-slice.md`
+  - `projects/ai-workspace/backend/src/ai_workspace/adapters/openai_chat.py`
+  - `projects/ai-workspace/backend/tests/test_openai_chat_adapter.py`
+  - `projects/ai-workspace/docs/sprint-01-vertical-slice-02-llm-streaming.md`
 - Active branch: `main`
 - Current blockers: None
 - Open decisions: See [Decision History](#decision-history)
 - Relevant files: [AI_PRINCIPAL_ENGINEER_PLAN_SPEC.md](AI_PRINCIPAL_ENGINEER_PLAN_SPEC.md), [AI Principal Engineer Plan](AI_PRINCIPAL_ENGINEER_PLAN.md), [AI Engineering Bible](docs/AI_ENGINEERING_BIBLE.md), [Career Target](docs/CAREER_TARGET.md), [Learning Principles](docs/LEARNING_PRINCIPLES.md), [Roadmap](docs/ROADMAP.md), [Project Template](templates/PROJECT_TEMPLATE.md), [ADR Template](templates/ADR_TEMPLATE.md), [Design Review Template](templates/DESIGN_REVIEW.md)
-- Next highest-leverage action: Review the implementation against the design and record only evidence-backed follow-ups
-- What the mentor should do first: Review the FastAPI implementation and explain only the highest-leverage improvement
-- What Codex should do first: Do not expand the slice until its code review is complete
+- Next highest-leverage action: Review the OpenAI adapter boundary and error semantics against the approved design
+- What the mentor should do first: Review provider failure, cancellation, and secret-safety handling before proposing scope expansion
+- What Codex should do first: Do not add another provider or product capability until the current slice is code-reviewed
 - Last updated date: 2026-07-28

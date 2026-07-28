@@ -1,20 +1,26 @@
-"""Tests for mock chat behaviour and its SSE HTTP contract."""
+"""Route tests for the stable chat SSE contract."""
 
-import asyncio
 import json
-from collections.abc import AsyncIterator
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 
-from ai_workspace.api.routes import chat as chat_route
-from ai_workspace.main import app
-from ai_workspace.services.chat_service import stream_mock_tokens
+from ai_workspace.main import create_app
+from ai_workspace.services.chat_service import (
+    ChatApplicationService,
+    ChatModelConfigurationError,
+    ChatModelRateLimitError,
+    ChatModelRequestError,
+    ChatModelTimeoutError,
+    ChatModelUnavailableError,
+)
+from tests.fakes import FakeChatModel, FakeChatStream
 
 
-async def _collect_mock_tokens(message: str) -> list[str]:
-    return [token async for token in stream_mock_tokens(message)]
+def _create_client(chat_model: FakeChatModel) -> TestClient:
+    service = ChatApplicationService(chat_model)
+    return TestClient(create_app(chat_service=service))
 
 
 def _parse_sse_events(body: str) -> list[tuple[str, dict[str, Any]]]:
@@ -25,16 +31,10 @@ def _parse_sse_events(body: str) -> list[tuple[str, dict[str, Any]]]:
     return events
 
 
-def test_mock_token_generation_is_deterministic() -> None:
-    """The application service has no HTTP dependency or timing behaviour."""
-    tokens = asyncio.run(_collect_mock_tokens("Explain SSE."))
-
-    assert tokens == ["Mock ", "response ", "for: ", "Explain SSE."]
-
-
-def test_chat_stream_emits_documented_sse_events() -> None:
-    """A valid request receives ordered tokens and one terminal done event."""
-    client = TestClient(app)
+def test_chat_stream_preserves_documented_sse_events() -> None:
+    """A fake provider preserves Slice 1's public SSE wire contract."""
+    stream = FakeChatStream(texts=["Open", "AI"])
+    client = _create_client(FakeChatModel(stream=stream))
 
     response = client.post("/api/v1/chat/stream", json={"message": "Explain SSE."})
 
@@ -46,10 +46,11 @@ def test_chat_stream_emits_documented_sse_events() -> None:
     events = _parse_sse_events(response.text)
     token_events = [event for event in events if event[0] == "token"]
 
-    assert [event[1]["index"] for event in token_events] == [0, 1, 2, 3]
-    assert "".join(event[1]["text"] for event in token_events) == "Mock response for: Explain SSE."
-    assert events[-1] == ("done", {"token_count": 4})
+    assert [event[1]["index"] for event in token_events] == [0, 1]
+    assert "".join(event[1]["text"] for event in token_events) == "OpenAI"
+    assert events[-1] == ("done", {"token_count": 2})
     assert len([event for event in events if event[0] == "done"]) == 1
+    assert stream.closed
 
 
 @pytest.mark.parametrize(
@@ -62,19 +63,39 @@ def test_chat_stream_emits_documented_sse_events() -> None:
         {"message": "x" * 4_001},
     ],
 )
-def test_chat_stream_rejects_invalid_messages_before_generation(
-    monkeypatch: pytest.MonkeyPatch,
+def test_chat_stream_rejects_invalid_messages_before_provider_setup(
     payload: dict[str, object],
 ) -> None:
-    """Validation rejects bad input before the application service can run."""
-
-    def should_not_be_called(message: str) -> AsyncIterator[str]:
-        raise AssertionError(f"mock generation was called for {message!r}")
-
-    monkeypatch.setattr(chat_route, "stream_mock_tokens", should_not_be_called)
-    client = TestClient(app)
+    """Validation rejects bad input before the fake provider can open a stream."""
+    chat_model = FakeChatModel()
+    client = _create_client(chat_model)
 
     response = client.post("/api/v1/chat/stream", json=payload)
 
     assert response.status_code == 422
     assert "message" in response.text
+    assert chat_model.messages == []
+
+
+@pytest.mark.parametrize(
+    ("error", "expected_status"),
+    [
+        (ChatModelConfigurationError(), 503),
+        (ChatModelTimeoutError(), 504),
+        (ChatModelRateLimitError(), 429),
+        (ChatModelUnavailableError(), 503),
+        (ChatModelRequestError(), 502),
+        (RuntimeError(), 500),
+    ],
+)
+def test_pre_stream_provider_failures_do_not_return_successful_sse(
+    error: Exception,
+    expected_status: int,
+) -> None:
+    """Provider setup errors are mapped before StreamingResponse is returned."""
+    client = _create_client(FakeChatModel(open_error=error))
+
+    response = client.post("/api/v1/chat/stream", json={"message": "Hello"})
+
+    assert response.status_code == expected_status
+    assert not response.headers["content-type"].startswith("text/event-stream")

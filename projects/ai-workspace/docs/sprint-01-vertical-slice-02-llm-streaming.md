@@ -3,7 +3,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed |
+| Status | Implemented |
 | Product | [AI Workspace](../../../AI_PRINCIPAL_ENGINEER_PLAN.md#flagship-product) |
 | Phase / Sprint | [Phase 1 / Sprint 1](../../../AI_PRINCIPAL_ENGINEER_PLAN.md#current-focus) |
 | Date | 2026-07-28 |
@@ -191,6 +191,26 @@ The route must start the provider stream before committing SSE headers when prac
 so known configuration and connection failures can become a normal non-stream HTTP
 error. Once the first SSE bytes are sent, HTTP status and headers cannot change; an
 upstream failure then ends the connection without an additional SSE event.
+
+### Verified SDK Behaviour
+
+Verified on 2026-07-28 with the installed official `openai` Python SDK version 2.49.0
+and the [OpenAI streaming guide](https://developers.openai.com/api/docs/guides/streaming-responses):
+
+- `AsyncOpenAI.responses.create(..., stream=True)` is awaited and returns an
+  `AsyncStream` backed by the upstream HTTP response. Connection, credential, HTTP
+  status, and initial request failures therefore surface before the application creates
+  `StreamingResponse` and can map to a non-stream HTTP error.
+- `AsyncStream` is asynchronously iterable and exposes `await close()`. Its iterator
+  also closes the underlying response when fully consumed, but the application must
+  still call `close()` in `finally` to handle cancellation and exceptions explicitly.
+- The Responses API emits typed semantic events, including `response.output_text.delta`
+  and `response.completed`; terminal usage is only captured when the completed event
+  supplies it.
+
+Limitation: awaiting stream creation establishes the upstream HTTP response, not model
+completion or the first token. Provider failures that occur while consuming events are
+mid-stream failures and must terminate the already-started SSE connection safely.
 
 When the client disconnects, Starlette cancels the response iterator. The application
 logic must re-raise `CancelledError`, avoid treating cancellation as a provider error,
@@ -430,9 +450,16 @@ base class, or second adapter is permitted.
 
 ## Review Decision
 
-**Outcome:** Pending approval
+**Outcome:** Approved and implemented
 
-This design preserves the current HTTP and SSE contract and constrains the new SDK
-dependency to one adapter. Implementation may begin only after the proposed provider,
-SDK, injection approach, timeout values, retry policy, error mapping, mock-fake
-placement, and usage-recording approach are approved.
+The implementation preserves the existing HTTP and SSE contract and constrains the SDK
+dependency to `OpenAIChatAdapter`. It uses the official asynchronous Responses API SDK,
+factory-composed dependencies, a model name from environment configuration, a 10-second
+connection timeout, zero automatic retries, test-only fakes, and optional terminal usage
+recording. Validation includes network-free contract, pre-stream error, cancellation,
+adapter, logging-safety, and usage tests.
+
+Known SDK limitation: awaiting stream creation establishes the upstream HTTP response,
+but cannot guarantee a model token. Failures during asynchronous event consumption occur
+after local SSE response creation and therefore safely terminate the connection rather
+than changing its HTTP status.
