@@ -130,6 +130,81 @@ This is the 30-second overview for reopening the document. If it conflicts with 
 - Avoid introducing infrastructure before the product requires it.
 - Use [Definition of Done](#definition-of-done) and the review checklists to test whether a decision is actually ready.
 
+## Repository Standards
+
+This repository is the engineering handbook for the residency. The standards below
+keep it reviewable, durable, and easy to resume.
+
+### Git
+
+- Branch names should be short, descriptive, and purpose-driven.
+- Commit messages should be concise, imperative, and prefixed by the relevant area
+  when useful, for example `docs:`, `adr:`, `project:`, or `chore:`.
+- Pull request titles should match the change being reviewed rather than the internal
+  implementation detail.
+- Prefer small, reviewable commits over squashed mega-changes.
+- Squash only when it improves history readability and does not hide meaningful
+  decision points.
+- Review expectations: every non-trivial change should be read for correctness,
+  maintainability, and evidence alignment before approval.
+
+### Documentation
+
+- ADR files should use the template conventions in
+  [templates/ADR_TEMPLATE.md](templates/ADR_TEMPLATE.md).
+- Project documents should use the template conventions in
+  [templates/PROJECT_TEMPLATE.md](templates/PROJECT_TEMPLATE.md).
+- Markdown should prefer short sections, clear headings, repository-relative links,
+  and explicit dates when time matters.
+- Architecture diagrams should live with the project they support, typically under
+  that project’s `decisions/` or related documentation folder, unless a project
+  record says otherwise.
+- Decision recording should happen once in the authoritative section, then be
+  referenced from related documents instead of duplicated.
+
+### Code
+
+- Folder organization should keep one project per folder with clear boundaries.
+- Testing expectations should follow the [Definition of done](#definition-of-done)
+  and the [Code review checklist](#code-review-checklist).
+- README files should explain purpose, setup, architecture, and evidence.
+- Production-quality standards include clarity, testability, observability,
+  security review, and maintainable defaults.
+
+## Success Metrics
+
+Measure progress with evidence, not optimism.
+
+### Career
+
+- Interview-ready for AI Product Engineer
+- Interview-ready for Forward Deployed AI Engineer
+- Strong Principal-level AI portfolio
+
+### Portfolio
+
+- One flagship AI Workspace project
+- Production AI backend
+- AI SDK
+- Enterprise workflow case study
+- Multiple architecture documents
+- Strong GitHub profile
+
+### Engineering
+
+- Comfortable designing AI systems
+- Comfortable reviewing AI-generated code
+- Comfortable leading architecture discussions
+- Strong backend capability
+- Strong AI system design capability
+
+### Communication
+
+- Improved engineering vocabulary
+- Better technical writing
+- Better architecture explanations
+- Better interview communication
+
 ## Canonical references
 
 The repository already contains shorter companion documents. They remain useful as supporting references, but this file is the execution plan that ties them together.
@@ -367,7 +442,7 @@ This plan is the authoritative execution document. The shorter docs keep their v
 as summaries and entry points, but they should not drift into parallel roadmaps.
 When a decision becomes durable, this file should capture it first and the supporting
 docs should point back here instead of re-explaining everything. The
-[Roadmap overview](#roadmap-overview), [Decision log](#decision-log), and
+[Roadmap overview](#roadmap-overview), [Decision History](#decision-history), and
 [Definition of done](#definition-of-done) should stay aligned with the flagship
 product and the review checklists.
 
@@ -408,25 +483,13 @@ time. The work should never jump straight to an impressive demo if the underlyin
 architecture or operational story is still weak. Changes to the product should be
 planned against the [Roadmap overview](#roadmap-overview), evaluated with the
 [Definition of done](#definition-of-done), and recorded in the
-[Decision log](#decision-log) when architecture changes matter.
+[Decision History](#decision-history) when architecture changes matter.
 
 ## Architecture defaults
 
-The decisions below are not accepted yet. They are the likely defaults to validate through the early sprints, the design reviews, and the first production slices.
-
-| ID | Status | Proposed decision | Why it is on the table | Evidence needed before acceptance |
-| --- | --- | --- | --- | --- |
-| ADR-001 | Proposed | Python and FastAPI for the primary AI backend | Gives a pragmatic, productive backend stack with a strong ecosystem. | Successful first vertical slice, review of ergonomics, and operational fit. |
-| ADR-002 | Proposed | `uv` for Python dependency management | Simplifies environment and dependency workflows. | Repeatable setup and maintenance experience across the first backend work. |
-| ADR-003 | Proposed | PostgreSQL as the primary database | Strong default for transactional product data and operational simplicity. | Schema, migration, and query experience in the product backend. |
-| ADR-004 | Proposed | `pgvector` before a separate vector database | Keeps the first retrieval stack simple until scale demands otherwise. | Retrieval quality, performance, and maintenance evidence. |
-| ADR-005 | Proposed | Server-Sent Events before WebSockets for one-way token streaming | Matches the initial product need with lower complexity. | Streaming correctness, client ergonomics, and failure behaviour. |
-| ADR-006 | Proposed | One evolving modular monolith before microservices | Reduces accidental complexity while the product and architecture are still changing. | Clear module boundaries, manageable complexity, and no scaling pain that justifies splitting. |
-| ADR-007 | Proposed | One primary flagship product | Focuses effort and creates a coherent portfolio story. | Better evidence density than a scattered set of demos. |
-| ADR-008 | Proposed | Evaluation introduced early | Makes quality measurable instead of anecdotal. | A working evaluation harness with at least one repeatable metric. |
-| ADR-009 | Proposed | Docker before Kubernetes | Containerisation helps now; orchestration can wait. | Reproducible local and CI behaviour with a sane deployment path. |
-
-No architecture decision should move from `Proposed` to `Accepted` without evidence or a deliberate review.
+Current proposed decisions are recorded once in [Decision History](#decision-history).
+Do not duplicate the table here. This section remains a short pointer to the active
+review state.
 
 ## Weekly operating rhythm
 
@@ -983,24 +1046,41 @@ The update should stay brief. It should capture the minimum durable context requ
 
 ## Decision log
 
-The first entries below are the likely architecture defaults for the programme. They stay `Proposed` until evidence or explicit approval changes their status.
+Use this section as a short pointer to the authoritative history. The current
+proposed decisions are tracked in [Decision History](#decision-history) and reviewed
+with the [Design review checklist](#design-review-checklist).
 
-Use this section with the [Roadmap overview](#roadmap-overview), the
-[Design review checklist](#design-review-checklist), and the
-[Code review checklist](#code-review-checklist) so architecture choices remain tied
-to evidence and review.
+## Learning Backlog
 
-| ID | Date | Status | Decision | Context | Evidence required |
+Items here are intentionally deferred. They are not in scope for the current sprint
+or the immediate roadmap.
+
+| Topic | Why postponed | Prerequisite | When to revisit |
+| --- | --- | --- | --- |
+| Kubernetes | Premature until the product and deployment model demand it. | Repeated operational pressure that cannot be handled with simpler deployment tooling. | After the product has a proven need for orchestration. |
+| Kafka | Too much infrastructure for the current stage of the residency. | A clear event-driven workload with measurable queueing needs. | When asynchronous scaling becomes a real bottleneck. |
+| Temporal | Workflow orchestration is not yet needed at this level of complexity. | A repeatable long-running workflow problem that simple code cannot handle well. | When workflow reliability becomes a repeated product concern. |
+| Fine-tuning | Not needed before prompt, retrieval, and product design evidence exist. | Clear model limitations that cannot be addressed by prompting or retrieval. | After the product has repeated, measured model-quality limits. |
+| Local LLM inference | Adds operational complexity without an immediate product need. | A privacy, cost, or offline requirement that justifies local execution. | When deployment constraints make local inference necessary. |
+| Multi-agent orchestration | Early multi-agent designs risk unnecessary complexity. | A workflow that genuinely requires separated agent responsibilities. | After simpler tool-using workflows have been proven insufficient. |
+| GPU inference optimization | This residency is product and systems oriented, not infra-specialist focused. | A deployment problem that is materially constrained by model serving performance. | When model-serving bottlenecks become a first-class product issue. |
+
+## Decision History
+
+Track important roadmap changes here. This is the authoritative record for initial
+residency decisions and later revisions.
+
+| Date | Decision | Previous State | New State | Reason | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| ADR-001 | 2026-07-28 | Proposed | Python and FastAPI for the backend | Best fit for fast iteration and a strong ecosystem. | First backend vertical slice and maintainability review. |
-| ADR-002 | 2026-07-28 | Proposed | `uv` for Python dependency management | Simplifies local setup and dependency flow. | Reproducible workflow across setup, tests, and CI. |
-| ADR-003 | 2026-07-28 | Proposed | PostgreSQL as the primary database | Strong default for product persistence. | Schema, migration, and query evidence. |
-| ADR-004 | 2026-07-28 | Proposed | `pgvector` before a separate vector store | Keep retrieval simple until scale forces a split. | Retrieval quality and maintenance evidence. |
-| ADR-005 | 2026-07-28 | Proposed | SSE before WebSockets for token streaming | Lower complexity for one-way streaming. | End-to-end streaming and client ergonomics. |
-| ADR-006 | 2026-07-28 | Proposed | Modular monolith before microservices | Reduces accidental complexity while the product is still evolving. | Clear boundaries and no scaling pressure that justifies splitting. |
-| ADR-007 | 2026-07-28 | Proposed | One flagship product | Concentrates evidence and avoids fragmented demos. | Portfolio coherence and repeated project value. |
-| ADR-008 | 2026-07-28 | Proposed | Evaluation early | Makes quality observable from the start. | Regression harness and repeatable metrics. |
-| ADR-009 | 2026-07-28 | Proposed | Docker before Kubernetes | Containerisation is immediately useful; orchestration can wait. | Reproducible local and CI behaviour. |
+| 2026-07-28 | Python and FastAPI for the primary AI backend | Unrecorded | Proposed | Pragmatic stack for fast iteration and production-shaped backend work. | Initial residency planning review. |
+| 2026-07-28 | `uv` for Python dependency management | Unrecorded | Proposed | Simplifies setup and dependency workflow. | Initial residency planning review. |
+| 2026-07-28 | PostgreSQL as the primary database | Unrecorded | Proposed | Strong default for product persistence and operational simplicity. | Initial residency planning review. |
+| 2026-07-28 | `pgvector` before a separate vector database | Unrecorded | Proposed | Keeps retrieval simple until scale or evidence suggests otherwise. | Initial residency planning review. |
+| 2026-07-28 | Server-Sent Events before WebSockets for one-way token streaming | Unrecorded | Proposed | Lower complexity for the first streaming slice. | Initial residency planning review. |
+| 2026-07-28 | One evolving modular monolith before microservices | Unrecorded | Proposed | Avoids premature distributed-system complexity. | Initial residency planning review. |
+| 2026-07-28 | One primary flagship product | Unrecorded | Proposed | Focuses evidence and avoids fragmented demos. | Initial residency planning review. |
+| 2026-07-28 | Evaluation introduced early | Unrecorded | Proposed | Makes quality observable from the start. | Initial residency planning review. |
+| 2026-07-28 | Docker before Kubernetes | Unrecorded | Proposed | Containerisation is useful now; orchestration can wait. | Initial residency planning review. |
 
 ## Assumptions and open questions
 
@@ -1045,7 +1125,8 @@ Capture interesting future topics here so they do not distract the current sprin
 - Current assumptions:
   - `AI Workspace` remains the flagship product.
   - Sprint 1 starts with a small FastAPI vertical slice.
-  - Python, FastAPI, `uv`, PostgreSQL, `pgvector`, SSE, and Docker remain `Proposed` until reviewed.
+  - Python, FastAPI, `uv`, PostgreSQL, `pgvector`, SSE, and Docker remain
+    `Proposed` until reviewed.
 - Files most likely to change next:
   - [AI_PRINCIPAL_ENGINEER_PLAN.md](AI_PRINCIPAL_ENGINEER_PLAN.md)
   - [ROADMAP.md](docs/ROADMAP.md)
@@ -1053,7 +1134,7 @@ Capture interesting future topics here so they do not distract the current sprin
   - `templates/ADR_TEMPLATE.md`
 - Active branch: `main`
 - Current blockers: None
-- Open decisions: Python/FastAPI backend stack, `uv`, PostgreSQL, `pgvector`, SSE, modular monolith boundary, early evaluation scope, and Docker-before-Kubernetes
+- Open decisions: See [Decision History](#decision-history)
 - Relevant files: [AI_PRINCIPAL_ENGINEER_PLAN_SPEC.md](AI_PRINCIPAL_ENGINEER_PLAN_SPEC.md), [AI Principal Engineer Plan](AI_PRINCIPAL_ENGINEER_PLAN.md), [AI Engineering Bible](docs/AI_ENGINEERING_BIBLE.md), [Career Target](docs/CAREER_TARGET.md), [Learning Principles](docs/LEARNING_PRINCIPLES.md), [Roadmap](docs/ROADMAP.md), [Project Template](templates/PROJECT_TEMPLATE.md), [ADR Template](templates/ADR_TEMPLATE.md), [Design Review Template](templates/DESIGN_REVIEW.md)
 - Next highest-leverage action: Review and commit this plan, then design the first FastAPI vertical slice
 - What the mentor should do first: Review the initial FastAPI architecture and explain only the immediate next step
